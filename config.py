@@ -1,6 +1,6 @@
 import os
 
-BOT_TOKEN = os.environ["9187782017:AAEUU-dfeR2V4vMVgivd5d_zcNN2K_6Uc64"]
+BOT_TOKEN = "9187782017:AAEUU-dfeR2V4vMVgivd5d_zcNN2K_6Uc64"
 C2_HOST = os.environ.get("C2_HOST", "127.0.0.1")
 C2_PORT = int(os.environ.get("C2_PORT", "4444"))
 # пусто = доступ всем; иначе список Telegram user id через запятую
