@@ -45,7 +45,11 @@ def _pyinstaller(src, out_dir, name, add_data=None):
     for path, dest in (add_data or []):
         cmd += ["--add-data", f"{path}{os.pathsep}{dest}"]
     cmd.append(src)
-    subprocess.run(cmd, check=True, capture_output=True)
+    result = subprocess.run(cmd, capture_output=True, text=True)
+if result.returncode != 0:
+    raise RuntimeError(
+        f"PyInstaller failed\nSTDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}"
+    )
     return exe
 
 
